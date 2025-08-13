@@ -1,0 +1,146 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+    #filters{
+        display:flex;
+        flex:wrap;
+    }
+    .filter{
+        text-align:center;
+        margin-right:2rem;
+        margin-top:1rem;
+        opacity:0.8;
+    }
+    .filter:hover{
+        opacity:1;
+        cursor:pointer;
+    }
+    .filter a {
+        font-size: 0.8rem;
+        
+    }
+    @media screen and (max-width: 600px) {
+        .filter a:not(:first-child) {display: none;}
+        .filter i.icon {
+        float: right;
+        display: block;
+    }
+    }
+
+    .tax-info{
+        display:none;
+    }
+
+    .tax-toggle{
+        background-color: white;
+        border:1px solid black;
+        border-radius:2rem;
+        width:24rem;
+        height:3rem;
+        margin-top:1rem;
+        margin-left:1rem;
+        padding-top:0.7rem;
+        padding-right:2rem;
+    }
+    .tax-toggle:hover{
+      background-color: whitesmoke;  
+    }
+
+    a{
+        text-decoration: none;
+        color: black;
+    }
+    
+</style>
+
+    <div id="filters" class="mb-3">
+        <div class="filter">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <a href="/trending">Trending</a>
+        </div>
+         <div class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <a href="/room">Rooms</a>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <a href="/city"> Cities</a>
+        </div>
+         <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <a href="/mountain">Mountains</a>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-umbrella-beach"></i></div>
+            <a href="/beach">Beach</a>
+        </div>
+         <div class="filter">
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <a href="/arctic">Arctic</a>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-water"></i></div>
+            <a href="/lake">Lake</a>
+        </div>
+         <div class="filter">
+            <div><i class="fa-solid fa-film"></i></div>
+            <a href="/frame">Frames</a>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-house-chimney-user"></i></div>
+            <a href="/house">House</a>
+        </div>
+         <div class="filter">
+            <div><i class="fa-solid fa-building"></i></div>
+            <a href="/flat">Flat</a>
+        </div>
+         <div class="filter">
+            <div><i class="fa-solid fa-camera"></i></div>
+            <a href="/capture">Capture</a>
+        </div>
+
+        <div class="tax-toggle">
+        <div class="form-check form-switch form-check-reverse tax-button">
+            <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+            <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+        </div>
+        </div>
+    
+    </div>
+
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-5">
+        <%for( let listing of allListings) {%>
+        <a href="/listings/<%=listing._id%>" class="listing-link">
+        <div class="card col listing-card">
+            <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 18rem;">
+            <div class="card-img-overlay"></div>
+            <div class="card-body">
+                <p class="card-text">
+                    <b><%=listing.title%></b>
+                    <br>
+                    &#8377;<%=listing.price%>/night
+                    <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+                </p>
+            </div>
+        </div>
+        </a>
+     <%}%>
+    </div>
+    
+   
+<script>
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("click", () => {
+        let taxInfo = document.getElementsByClassName("tax-info");
+        for(info of taxInfo) {
+            if(info.style.display != "inline") {
+                info.style.display = "inline";
+            } else {
+                info.style.display = "none";
+            }
+        }
+    });
+</script>
+
+
+

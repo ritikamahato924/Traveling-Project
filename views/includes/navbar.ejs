@@ -1,0 +1,99 @@
+<style>
+  .btn-search{
+    background-color: #fe424d;
+    color:white;
+    width:9rem;
+    border-radius:25px;
+    
+  }
+   .btn-search:hover{
+    background-color: red;
+    color:white;
+  }
+  .btn-search i{
+    margin-right:0.3rem;
+  }
+  .inp-search{
+    border-radius: 25px;
+    border: 1px solid rgba(0, 0, 0, 0.411);
+    padding:0.5rem, 3rem, 0.5rem, 3rem;
+    display: flex;
+    text-align: center;
+  }
+
+  .right-nav-link a, .right-nav-link p{
+    display:inline-block;
+    padding:8px 8px;
+    margin: 0;
+  }
+  .left-nav-link a{
+    text-decoration: none;
+    color:black;
+  }
+
+
+
+</style>
+
+<nav class="nav navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    
+    <!-- Brand -->
+    <div class="d-flex align-items-center left-nav-link">
+      <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+      <a class="nav-logo ms-2" href="/listings">Explore</a>
+    </div>
+    
+
+    <!-- Hamburger -->
+    <div class="d-flex mx-auto" >
+    <button class="navbar-toggler nav-menu" 
+    type="button" 
+    data-bs-toggle="collapse" 
+    data-bs-target="#navbarNavAltMarkup" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+   
+
+      <form class="d-flex mx-auto" role="search" method="GET" action="/search">
+      <select class="form-control me-2 inp-search" id="countryList" name="country">
+        <option value="">Search based on Country :</option>
+        <option value="United States">United States</option>
+        <option value="Italy">Italy</option>
+        <option value="Mexico">Mexico</option>
+        <option value="Switzerland">Switzerland</option>
+        <option value="Tanzania">Tanzania</option>
+        <option value="Netherlands">Netherlands</option>
+        <option value="Fiji">Fiji</option>
+        <option value="United Kingdom">United Kingdom</option>
+        <option value="Indonesia">Indonesia</option>
+        <option value="Canada">Canada</option>
+        <option value="Thailand">Thailand</option>
+        <option value="India">India</option>
+        <option value="United Arab Emirates"> United Arab Emirates</option>
+        <option value="Greece">Greece</option>
+        <option value="Costa Rica">Costa Rica</option>
+        <option value="Japan">Japan</option>
+        <option value="Maldives">Maldives</option>
+      </select>
+      <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+    </form>
+   </div>
+
+  
+   <div class="right-nav-link d-flex align-items-center">
+      <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <% if(!currUser) { %>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } %>
+        <% if(currUser) { %>
+          <p class="nav-link mb-0"><u>Profile : <%=currUser.username%></u></p>
+          <a class="nav-link" href="/logout"><b>Log out</b></a>
+        <% } %>
+    </div>
+    
+
+
+    </div>
+</nav>

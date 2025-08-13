@@ -1,0 +1,10 @@
+.trending-class{
+    border: none !important;
+    display: inline-block !important;
+    margin-left:60px;
+}
+
+.trending-class p{
+    font-size:0.8rem;
+    font-weight: 600 !important;
+}
