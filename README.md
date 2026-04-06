@@ -1,92 +1,122 @@
-# Traveling Project
+# ✈️ Traveling Project
 
-## Overview
-A full-stack travel listings web application built with Node.js, Express.js, MongoDB, and EJS. This project includes authentication, session management, CRUD operations, and server-side rendering.
+A full-stack travel listings web application that allows users to explore, create, and manage travel listings. The project includes authentication, session management, CRUD operations, and server-side rendering.
 
-**Live URL (Render):**  
+---
+
+### 🚀 Features
+
+* 🏝️ Create, edit, and delete travel listings
+* 🔐 User authentication (login/register)
+* 🧾 Session management with persistent login
+* 📍 MongoDB database integration
+* 🎨 Server-side rendering using EJS
+* ⚡ Responsive UI with public assets
+
+---
+
+### 🌐 Live Demo
+
 https://traveling-project-1.onrender.com/listings
 
 ---
 
-## 🧠 Why this README exists
+### 🛠️ Tech Stack
 
-This file is your future-proof deployment + setup guide so you don’t forget:
+**Backend:**
+Node.js, Express.js
 
-- how the project is structured
-- how to run it locally
-- how to deploy it on Render
-- common mistakes and fixes
+**Database:**
+MongoDB Atlas
+
+**Authentication:**
+Passport.js (Local Strategy)
+
+**Sessions:**
+express-session, connect-mongo
+
+**Views:**
+EJS, ejs-mate
+
+**Deployment:**
+Render
 
 ---
 
-## 🛠 Tech Stack
+### 📸 Screenshots
 
-- Backend: Node.js, Express.js
-- Database: MongoDB Atlas
-- Authentication: Passport.js (Local Strategy)
-- Sessions: express-session + connect-mongo
-- Views: EJS + ejs-mate
-- Styling & Assets: Public folder
-- Deployment: Render (Free Tier)
+### 🏠 Listings Page
 
-## ▶️ Run Locally
+<img width="1361" height="681" alt="wanderlog-image01" src="https://github.com/user-attachments/assets/e90e6863-9d0e-4d3e-9373-b7b6b6bdf051" />
 
-### 1️⃣ Install dependencies
+
+### 📍 Listing Details
+
+<img width="1366" height="691" alt="wanderlog-image02" src="https://github.com/user-attachments/assets/0b151ce4-f9fd-4c32-897c-a260eec738a3" />
+
+
+---
+
+### ⚙️ Installation & Setup
+
+Clone the repository:
+
+```bash id="pq6l4k"
+git clone https://github.com/ritikamahato924/Traveling-Project.git
+cd Traveling-Project
+```
+
+Install dependencies:
+
+```bash id="z2yxpu"
 npm install
+```
 
-### 2️⃣ Start the server
+Start the server:
+
+```bash id="7d0z4k"
 node app.js
+```
 
-### 3️⃣ Open in browser
+Open in browser:
 
+```id="c5l9qb"
 http://localhost:8080
-
-## 🔌 Port Configuration
-
-const port = process.env.PORT || 8080;
-
-
-## 🚀 How to Deploy (Render)
-
-### 1️⃣ Create Web Service
-- Go to **Render Dashboard**
-- Click **New → Web Service**
-- Connect your **GitHub repository**
-- Select branch: `main`
-- Runtime: **Node**
+```
 
 ---
 
-### 2️⃣ Build & Start Commands
-Set the following in Render:
+### 🔌 Configuration
 
+```id="r1q4zy"
+const port = process.env.PORT || 8080;
+```
 
-- Build Command: npm install
-- Start Command: node app.js
-- Root Directory Optional: Leave it empty
+---
 
-- Environment Variables --> copy all .env (vs code) to render environmental variables
-- You see in right side in render --> connect --> copy all ip address individually and add to your atlas(mongodB) remember you are open correct email and organization.
+### 🚀 Deployment (Render)
 
-- Deploy
-Click Manual Deploy --> Clear cache and deploy
-Watch logs for:
+* Create a new Web Service on Render
+* Connect your GitHub repository
+* Set Build Command: `npm install`
+* Set Start Command: `node app.js`
+* Add environment variables from `.env`
+* Allow MongoDB Atlas network access
+* Deploy and monitor logs
 
-connected to DB
-app is listening on 10000
-==> Your service is live 🎉
+---
 
+### 🎯 Learning Outcomes
 
+* Built a full-stack application with authentication
+* Implemented CRUD operations
+* Managed sessions and cookies
+* Deployed application on Render
 
-## Free Tier Note
+---
 
-Render free services sleep after inactivity
+### ⭐ Support
 
-First request may take 20–50 seconds
+If you like this project, consider giving it a ⭐ on GitHub!
 
-This is normal behavior
-
-
-That’s it.  
-This section alone will save you **hours next time** 🚀
 
